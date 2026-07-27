@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/menu.jpg" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/BackgroundFX.gd" id="3"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+script=ExtResource("1")
+
+[node name="Bg" type="TextureRect" parent="."]
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+texture=ExtResource("2")
+expand_mode=1
+stretch_mode=6
+
+[node name="Fx" type="Control" parent="."]
+script=ExtResource("3")
+particle_color=Color(1, 0.85, 0.5, 0.6)
+particle_count=25
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+offset_top=40.0
+offset_bottom=-40.0
+horizontal_scroll_mode=0
+
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode=2
+size_flags_horizontal=3
+size_flags_vertical=3
+
+[node name="VBox" type="VBoxContainer" parent="Scroll/Center"]
+layout_mode=2
+custom_minimum_size=Vector2(280, 0)
+
+[node name="Title" type="Label" parent="Scroll/Center/VBox"]
+layout_mode=2
+theme_override_font_sizes/font_size=30
+text="Gacha RPG Pixel"
+horizontal_alignment=1
+
+[node name="GachaBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Invocar (Gacha)"
+
+[node name="BattleBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Mazmorra"
+
+[node name="RosterBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Mi Roster"
+
+[node name="InventoryBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Inventario"
+
+[node name="BestiaryBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Bestiario"
+
+[node name="ShopBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Tienda"
+
+[node name="QuestsBtn" type="Button" parent="Scroll/Center/VBox"]
+layout_mode=2
+text="Misiones Diarias"
