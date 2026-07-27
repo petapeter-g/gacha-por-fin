@@ -1,62 +1,47 @@
-extends Node
-# Autoload: BackgroundFX
-# Agrega a cualquier pantalla: la imagen de fondo + partículas ambiente
-# (polvo/brasas/estrellas subiendo) + un shimmer de luz pulsante encima.
-# Uso: BackgroundFX.apply(self, "res://assets/backgrounds/menu.png")
+extends Control
+class_name BackgroundFX
+# Agrega vida a un fondo estático: partículas flotando (polvo/embers/estrellas
+# según el color que le pases) + un "respiro" de luz suave (shimmer).
+# Uso: instanciar como hijo de la pantalla, detrás de la UI, y setear
+# particle_color/particle_count según la escena.
 
-const SHIMMER_SHADER := """
-shader_type canvas_item;
-render_mode blend_add;
-uniform float speed = 1.0;
-void fragment() {
-	float flicker = 0.05 + 0.03 * sin(TIME * speed * 2.0) + 0.02 * sin(TIME * speed * 5.3);
-	COLOR = vec4(1.0, 0.85, 0.55, flicker);
-}
-"""
+@export var particle_color: Color = Color(1, 0.9, 0.6, 0.5)
+@export var particle_count: int = 25
+@export var shimmer: bool = true
 
-func apply(control: Control, texture_path: String, particle_color: Color = Color(1, 0.85, 0.5)) -> void:
-	if not ResourceLoader.exists(texture_path):
-		return
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	anchor_right = 1.0
+	anchor_bottom = 1.0
+	_add_particles()
+	if shimmer:
+		_add_shimmer()
 
-	# 1. Imagen de fondo, estirada a pantalla completa
-	var bg := TextureRect.new()
-	bg.texture = load(texture_path)
-	bg.stretch_mode = TextureRect.STRETCH_SCALE
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	control.add_child(bg)
-	control.move_child(bg, 0)
+func _add_particles() -> void:
+	var p := CPUParticles2D.new()
+	add_child(p)
+	p.position = Vector2(540, 960) # centro del viewport 1080x1920
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(540, 960)
+	p.amount = particle_count
+	p.lifetime = 7.0
+	p.preprocess = 7.0
+	p.direction = Vector2(0, -1)
+	p.spread = 25.0
+	p.gravity = Vector2(0, -6)
+	p.initial_velocity_min = 3.0
+	p.initial_velocity_max = 12.0
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 2.5
+	p.color = particle_color
 
-	# 2. Partículas ambiente (polvo/brasas/estrellas subiendo desde abajo)
-	var particles := GPUParticles2D.new()
-	particles.amount = 24
-	particles.lifetime = 7.0
-	particles.preprocess = 3.0
-	var pmat := ParticleProcessMaterial.new()
-	pmat.direction = Vector3(0, -1, 0)
-	pmat.spread = 10.0
-	pmat.gravity = Vector3(0, -8, 0)
-	pmat.initial_velocity_min = 5.0
-	pmat.initial_velocity_max = 14.0
-	pmat.scale_min = 0.6
-	pmat.scale_max = 1.6
-	pmat.color = particle_color
-	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pmat.emission_box_extents = Vector3(560.0, 4.0, 1.0)
-	particles.process_material = pmat
-	particles.position = Vector2(540, 1900)
-	control.add_child(particles)
-	control.move_child(particles, 1)
-
-	# 3. Shimmer: luz cálida pulsante suave sobre todo el fondo
-	var shimmer := ColorRect.new()
-	shimmer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shimmer.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var shader := Shader.new()
-	shader.code = SHIMMER_SHADER
-	var shader_mat := ShaderMaterial.new()
-	shader_mat.shader = shader
-	shimmer.material = shader_mat
-	control.add_child(shimmer)
-	control.move_child(shimmer, 2)
+func _add_shimmer() -> void:
+	var overlay := ColorRect.new()
+	overlay.color = Color(1, 1, 1, 0.04)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.anchor_right = 1.0
+	overlay.anchor_bottom = 1.0
+	add_child(overlay)
+	var tw := create_tween().set_loops()
+	tw.tween_property(overlay, "color:a", 0.14, 2.2)
+	tw.tween_property(overlay, "color:a", 0.03, 2.2)
