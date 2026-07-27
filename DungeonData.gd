@@ -1,0 +1,14 @@
+extends RefCounted
+class_name DungeonData
+# Lista estática de etapas. Agregar más aquí = más contenido, sin tocar UI.
+
+const STAGES := [
+	{"story": "res://assets/story/stage_1.jpg", "id": "stage_1", "name": "Bosque Sylvane — Claro", "enemy_ids": ["lobo_sombrio"], "enemy_level": 5, "xp_reward": 150, "gold_reward": 50, "material": "Madera Encantada", "background": "res://assets/backgrounds/forest.jpg", "particle_color": Color(0.4, 1, 0.8, 0.6)},
+	{"story": "res://assets/story/stage_2.jpg", "id": "stage_2", "name": "Bosque Sylvane — Ruinas", "enemy_ids": ["lobo_sombrio", "ent_corrupto"], "enemy_level": 8, "xp_reward": 300, "gold_reward": 120, "material": "Piedra Rúnica", "background": "res://assets/backgrounds/forest.jpg", "particle_color": Color(0.4, 1, 0.8, 0.6)},
+	{"story": "res://assets/story/stage_3.jpg", "id": "stage_3", "name": "Tierras Grises — Grieta", "enemy_ids": ["espectro_grieta", "espectro_grieta"], "enemy_level": 12, "xp_reward": 500, "gold_reward": 220, "material": "Esencia del Velo", "background": "res://assets/backgrounds/rift.jpg", "particle_color": Color(0.75, 0.4, 1, 0.6)},
+	{"story": "res://assets/story/stage_4.jpg", "id": "stage_4", "name": "Kharn Dur — Cámara Sellada", "enemy_ids": ["golem_forja", "tomo_viviente"], "enemy_level": 15, "xp_reward": 800, "gold_reward": 400, "material": "Núcleo Ancestral", "background": "res://assets/backgrounds/mine.jpg", "particle_color": Color(1, 0.6, 0.2, 0.6)},
+	{"story": "res://assets/story/stage_5.jpg", "id": "stage_5", "name": "Thessaly — Biblioteca Prohibida", "enemy_ids": ["tomo_viviente", "espectro_grieta"], "enemy_level": 20, "xp_reward": 1100, "gold_reward": 550, "material": "Esencia del Velo", "background": "res://assets/backgrounds/rift.jpg", "particle_color": Color(0.75, 0.4, 1, 0.6)},
+	{"story": "res://assets/story/stage_6.jpg", "id": "stage_6", "name": "Vaelmoor — Fortaleza Caída", "enemy_ids": ["caballero_caido", "golem_forja", "caballero_caido"], "enemy_level": 25, "xp_reward": 1500, "gold_reward": 750, "material": "Núcleo Ancestral", "background": "res://assets/backgrounds/mine.jpg", "particle_color": Color(1, 0.6, 0.2, 0.6)},
+	{"story": "res://assets/story/stage_7.jpg", "id": "stage_7", "name": "Tierras Grises — Corazón del Velo", "enemy_ids": ["devorador_velo", "espectro_grieta", "espectro_grieta"], "enemy_level": 32, "xp_reward": 2200, "gold_reward": 1100, "material": "Núcleo Ancestral", "background": "res://assets/backgrounds/rift.jpg", "particle_color": Color(0.75, 0.4, 1, 0.6)},
+	{"story": "res://assets/story/stage_8.jpg", "id": "stage_8", "name": "Trono de las Cenizas", "enemy_ids": ["rey_cenizas", "caballero_caido", "devorador_velo", "caballero_caido"], "enemy_level": 40, "xp_reward": 3200, "gold_reward": 1600, "material": "Núcleo Ancestral", "background": "res://assets/backgrounds/throne_ruins.jpg", "particle_color": Color(1, 0.3, 0.2, 0.6)},
+]
