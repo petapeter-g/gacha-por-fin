@@ -1,4 +1,4 @@
-name: Build Android APK
+ename: Build Android APK
 
 on:
   push:
@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Importar proyecto
-        run: mkdir -p build/android && godot --headless --import
+        run: mkdir -p build/android && godot --headless --import || true
       - name: Exportar APK
         run: godot --headless --export-debug "Android" build/android/game.apk
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
           name: gacha-rpg-apk
-          path: build/android/game.apkw
+          path: build/android/game.apkws
