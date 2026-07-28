@@ -11,7 +11,7 @@ jobs:
     container:
       image: barichello/godot-ci:4.3
     steps:
-      - uses: actions/checkout@v4s
+      - uses: actions/checkout@v4
       - name: Importar proyecto
         run: mkdir -p build/android && godot --headless --import
       - name: Exportar APK
