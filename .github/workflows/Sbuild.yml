@@ -12,7 +12,8 @@ jobs:
       image: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-
+      - name: Arreglar permisos
+        run: chmod -R 777 $GITHUB_WORKSPACE
       - name: Preparar plantillas de exportación
         run: mkdir -p ~/.local/share/godot/export_templates && mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
 
